@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    color: #fcfdff;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Signature Resend pure-black stage + whisper-subtle overhead studio sheen */
+.resend-stage {
+  background-color: #000000;
+  background-image: radial-gradient(
+    ellipse 60% 32% at 50% 0%,
+    rgba(214, 235, 253, 0.065) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+/* Extremely fine analog film grain (humane, tactile — not sterile flat digital) */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Resend's crystalline icy border + subtle specular top rim */
+.resend-card {
+  background: linear-gradient(180deg, rgba(20, 22, 26, 0.72) 0%, rgba(7, 8, 10, 0.92) 100%);
+  border: 1px solid rgba(214, 235, 253, 0.13);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.resend-card:hover {
+  border-color: rgba(214, 235, 253, 0.24);
+}
+
+/* Specular spotlight card edge glow following mouse cursor */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(214, 235, 253, 0.09),
+    transparent 65%
+  );
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Resend metallic editorial headline fade */
+.headline-metallic {
+  background: linear-gradient(180deg, #fcfdff 0%, #c8ccd0 72%, #8e9498 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic tactile app icon squircle (like Resend's floating integration icons) */
+.icon-squircle {
+  background: linear-gradient(145deg, rgba(32, 35, 40, 0.95) 0%, rgba(12, 13, 16, 0.95) 100%);
+  border: 1px solid rgba(214, 235, 253, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 28px -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Resend primary silver-glass pill button */
+.btn-resend-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe3e6 100%);
+  color: #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 8px 24px -6px rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn-resend-primary:hover {
+  opacity: 0.93;
+  transform: translateY(-0.5px);
+}
+
+.btn-resend-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(214, 235, 253, 0.15);
+  color: #e4e7ea;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-resend-secondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(214, 235, 253, 0.28);
+  color: #fcfdff;
+}
+
+/* Subtle slow levitation for studio 3D sculpture */
+@keyframes studioFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+.animate-studio-float {
+  animation: studioFloat 9s ease-in-out infinite;
+}
+
+/* Soft radial mask so studio artwork dissolves cleanly into pure #000000 */
+.studio-art-mask {
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, black 52%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, black 52%, transparent 98%);
+}
+
+/* Slim dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 235, 253, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 235, 253, 0.3);
+}
